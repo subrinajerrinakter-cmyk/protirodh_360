@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { SessionProvider, useSession } from './state/session';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -24,8 +24,9 @@ import { About } from './pages/About';
 const AppContent: React.FC = () => {
   const { isCamouflageMode } = useSession();
 
-  // If camouflage mode is activated, display the harmless Weather App Decoy
-  if (isCamouflageMode) {
+  const { pathname } = useLocation();
+
+  if (isCamouflageMode || pathname.replace(/\/+$/, '').toLowerCase() === '/weather') {
     return <WeatherCamouflage />;
   }
 
@@ -51,7 +52,6 @@ const AppContent: React.FC = () => {
           <Route path="/rights" element={<Rights />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/about" element={<About />} />
-          <Route path="/weather" element={<WeatherCamouflage />} />
           {/* Fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

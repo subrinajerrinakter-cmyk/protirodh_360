@@ -60,7 +60,7 @@ interface SessionState {
 const SessionContext = createContext<SessionState | undefined>(undefined);
 
 export const SessionProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<'bn' | 'en'>('bn');
+  const [language, setLanguage] = useState<'bn' | 'en'>('en');
   const [inputText, setInputText] = useState<string>('');
   const [context, setContext] = useState<UserContext>(DEFAULT_CONTEXT);
   const [incidents, setIncidents] = useState<Incident[]>([]);

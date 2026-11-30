@@ -1,384 +1,137 @@
-import React, { useState } from 'react';
-import {
-  CloudSun,
-  Sun,
-  CloudRain,
-  Wind,
-  Droplets,
-  AlertTriangle,
-  HeartPulse,
-  Compass,
-  MapPin,
-  Shield,
-  Eye,
-  Calendar,
-  Sparkles,
-  ChevronDown,
-} from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AlertTriangle, ArrowLeft, CloudSun, Droplets, Leaf, Wind } from 'lucide-react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useSession } from '../state/session';
 
-interface CityWeather {
-  id: string;
-  name: { en: string; bn: string };
-  tempC: number;
-  condition: { en: string; bn: string };
-  feelsLikeC: number;
-  highC: number;
-  lowC: number;
-  humidity: number;
-  windSpeedKmh: number;
-  aqi: number;
-  aqiStatus: { en: string; bn: string };
-  aqiLevel: 'moderate' | 'unhealthy' | 'hazardous';
-  dustAllergy: { en: string; bn: string };
-  pollenLevel: { en: string; bn: string };
-}
-
-const CITIES: CityWeather[] = [
-  {
-    id: 'dhaka',
-    name: { en: 'Dhaka', bn: 'ঢাকা' },
-    tempC: 27,
-    condition: { en: 'Hazy Sunshine', bn: 'কুয়াশাচ্ছন্ন রোদ' },
-    feelsLikeC: 29,
-    highC: 31,
-    lowC: 21,
-    humidity: 62,
-    windSpeedKmh: 11,
-    aqi: 168,
-    aqiStatus: { en: 'Unhealthy (AQI 168)', bn: 'অস্বাস্থ্যকর (AQI ১৬৮)' },
-    aqiLevel: 'unhealthy',
-    dustAllergy: { en: 'High Sensitivity Alert', bn: 'ধুলোবালির উচ্চ সতর্কতা' },
-    pollenLevel: { en: 'Moderate', bn: 'মাঝারি' },
-  },
-  {
-    id: 'chattogram',
-    name: { en: 'Chattogram', bn: 'চট্টগ্রাম' },
-    tempC: 28,
-    condition: { en: 'Partly Cloudy & Breeze', bn: 'আংশিক মেঘলা ও হাওয়া' },
-    feelsLikeC: 30,
-    highC: 32,
-    lowC: 23,
-    humidity: 71,
-    windSpeedKmh: 16,
-    aqi: 132,
-    aqiStatus: { en: 'Unhealthy for Sensitive Groups', bn: 'সংবেদনশীলদের জন্য ক্ষতিকর' },
-    aqiLevel: 'moderate',
-    dustAllergy: { en: 'Moderate', bn: 'মাঝারি' },
-    pollenLevel: { en: 'Low', bn: 'কম' },
-  },
-  {
-    id: 'sylhet',
-    name: { en: 'Sylhet', bn: 'সিলেট' },
-    tempC: 25,
-    condition: { en: 'Mild & Clear', bn: 'মনোরম ও পরিষ্কার' },
-    feelsLikeC: 26,
-    highC: 29,
-    lowC: 19,
-    humidity: 65,
-    windSpeedKmh: 9,
-    aqi: 95,
-    aqiStatus: { en: 'Moderate (AQI 95)', bn: 'সহনীয় (AQI ৯৫)' },
-    aqiLevel: 'moderate',
-    dustAllergy: { en: 'Low Sensitivity', bn: 'স্বাভাবিক' },
-    pollenLevel: { en: 'Moderate', bn: 'মাঝারি' },
-  },
-  {
-    id: 'rajshahi',
-    name: { en: 'Rajshahi', bn: 'রাজশাহী' },
-    tempC: 26,
-    condition: { en: 'Dry & Sunny', bn: 'শুষ্ক ও রৌদ্রোজ্জ্বল' },
-    feelsLikeC: 27,
-    highC: 30,
-    lowC: 18,
-    humidity: 50,
-    windSpeedKmh: 10,
-    aqi: 154,
-    aqiStatus: { en: 'Unhealthy (AQI 154)', bn: 'অস্বাস্থ্যকর (AQI ১৫৪)' },
-    aqiLevel: 'unhealthy',
-    dustAllergy: { en: 'High Sensitivity Alert', bn: 'ধুলোবালির উচ্চ ঝুঁকি' },
-    pollenLevel: { en: 'Low', bn: 'কম' },
-  },
+const cities = [
+  { name: 'Dhaka', temp: 27, feels: 29, high: 31, low: 21, humidity: 62, wind: 11, condition: 'Hazy sunshine', aqi: 168, dust: 'High', pollen: 'Moderate' },
+  { name: 'Chattogram', temp: 28, feels: 30, high: 32, low: 23, humidity: 71, wind: 16, condition: 'Partly cloudy', aqi: 132, dust: 'Moderate', pollen: 'Low' },
+  { name: 'Sylhet', temp: 25, feels: 26, high: 29, low: 19, humidity: 65, wind: 9, condition: 'Clear skies', aqi: 95, dust: 'Low', pollen: 'Moderate' },
+  { name: 'Rajshahi', temp: 26, feels: 27, high: 30, low: 18, humidity: 50, wind: 10, condition: 'Dry and sunny', aqi: 154, dust: 'High', pollen: 'Low' },
 ];
 
-export const WeatherCamouflage: React.FC = () => {
-  const { language, setLanguage, toggleCamouflageMode } = useSession();
-  const isBn = language === 'bn';
+const sampleForecasts: Record<string, [number, number][]> = {
+  Dhaka: [[32, 20], [30, 19], [31, 20], [33, 21]],
+  Chattogram: [[31, 23], [30, 22], [32, 24], [33, 24]],
+  Sylhet: [[28, 18], [27, 19], [28, 20], [30, 20]],
+  Rajshahi: [[31, 18], [32, 19], [31, 18], [30, 17]],
+};
 
-  const [selectedCityId, setSelectedCityId] = useState('dhaka');
-  const [showExitDialog, setShowExitDialog] = useState(false);
+// U.S. EPA AirNow AQI categories, ordered by upper bound.
+const bands = [
+  { max: 50, label: 'Good', color: 'bg-emerald-100 text-emerald-950', advisory: '' },
+  { max: 100, label: 'Moderate', color: 'bg-yellow-100 text-yellow-950', advisory: '' },
+  { max: 150, label: 'Unhealthy for sensitive groups', color: 'bg-orange-100 text-orange-950', advisory: 'People sensitive to air pollution should reduce prolonged or heavy outdoor activity.' },
+  { max: 200, label: 'Unhealthy', color: 'bg-red-100 text-red-950', advisory: 'Reduce prolonged or heavy outdoor activity. Sensitive groups should avoid it.' },
+  { max: 300, label: 'Very unhealthy', color: 'bg-purple-100 text-purple-950', advisory: 'Avoid prolonged or heavy outdoor activity. Sensitive groups should avoid outdoor exertion.' },
+  { max: Infinity, label: 'Hazardous', color: 'bg-rose-200 text-rose-950', advisory: 'Avoid outdoor exertion.' },
+];
 
-  const city = CITIES.find((c) => c.id === selectedCityId) || CITIES[0];
+export function WeatherCamouflage() {
+  const { isCamouflageMode, setIsCamouflageMode, language } = useSession();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const [city, setCity] = useState(cities[0]);
+  const band = bands.find(({ max }) => city.aqi <= max) ?? bands[bands.length - 1];
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = 'Weather & Air Quality';
+    document.documentElement.lang = 'en';
+    window.scrollTo(0, 0);
+    return () => {
+      document.title = previousTitle;
+      document.documentElement.lang = language;
+    };
+  }, [language]);
+
+  function leaveWeather() {
+    if (pathname.replace(/\/+$/, '').toLowerCase() === '/weather') navigate('/', { replace: true });
+    if (isCamouflageMode) setIsCamouflageMode(false);
+  }
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 font-sans selection:bg-teal-500 selection:text-white">
-      {/* Top Decoy Navigation Bar */}
-      <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-content mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-teal-600/30 text-teal-400 flex items-center justify-center border border-teal-500/30">
-              <CloudSun className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="font-bold text-sm tracking-tight flex items-center gap-1.5">
-                <span>{isBn ? 'আবহাওয়া ও পরিবেশ মনিটর' : 'Weather & Air Quality Portal'}</span>
-                <span className="text-[10px] bg-slate-800 text-teal-400 px-1.5 py-0.5 rounded font-mono">
-                  BD Live
-                </span>
-              </div>
-            </div>
+    <div lang="en" className="min-h-screen bg-sky-50 text-slate-900">
+      <header className="border-b border-sky-100 bg-white">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-8">
+          <div className="flex items-center gap-3 font-bold">
+            <CloudSun aria-hidden="true" className="h-6 w-6 text-sky-700" />
+            Weather & Air Quality
           </div>
-
-          <div className="flex items-center gap-2.5">
-            {/* Language toggle */}
-            <button
-              onClick={() => setLanguage(isBn ? 'en' : 'bn')}
-              className="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-white font-medium border border-slate-700"
-            >
-              {isBn ? 'English' : 'বাংলা'}
-            </button>
-
-            {/* Subtle discreet toggle back to Protirodh 360 */}
-            <button
-              onClick={toggleCamouflageMode}
-              title={isBn ? 'নিরাপত্তা পোর্টাল খুলুন' : 'Open Safety Portal'}
-              className="text-xs px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1.5 border border-slate-700 shadow-xs"
-            >
-              <Shield className="w-3.5 h-3.5 text-teal-400" />
-              <span>{isBn ? 'সুরক্ষা পোর্টাল' : 'Safety Portal'}</span>
-            </button>
-          </div>
+          <button type="button" onClick={leaveWeather} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-sky-50">
+            <ArrowLeft aria-hidden="true" className="h-4 w-4" /> Return
+          </button>
         </div>
       </header>
 
-      {/* Main Weather Screen */}
-      <main className="max-w-content mx-auto px-4 py-6 space-y-6">
-        {/* City Selector Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          {CITIES.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => setSelectedCityId(c.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
-                c.id === city.id
-                  ? 'bg-teal-500 text-slate-950 border-teal-400 font-bold shadow-xs'
-                  : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-750'
-              }`}
-            >
-              {c.name[language]}
-            </button>
-          ))}
+      <main className="mx-auto max-w-5xl space-y-5 px-4 py-6 sm:px-8 sm:py-10">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <label className="flex items-center gap-3 text-sm font-semibold">
+            City
+            <select value={city.name} onChange={(event) => setCity(cities.find(({ name }) => name === event.target.value) ?? cities[0])} className="min-h-11 rounded-xl border border-sky-200 bg-white px-3">
+              {cities.map(({ name }) => <option key={name}>{name}</option>)}
+            </select>
+          </label>
+          <p className="text-sm text-slate-600">Sample conditions</p>
         </div>
 
-        {/* Hero Current Weather Card (Celsius + Condition) */}
-        <div className="bg-gradient-to-br from-slate-800 via-slate-850 to-slate-900 border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div>
-              <div className="flex items-center gap-2 text-teal-400 text-xs font-semibold uppercase tracking-wider mb-1">
-                <MapPin className="w-3.5 h-3.5" />
-                <span>{city.name[language]}, Bangladesh</span>
-              </div>
-
-              {/* Large Temperature in Celsius */}
-              <div className="flex items-baseline gap-2 my-1">
-                <span className="text-6xl sm:text-7xl font-extrabold tracking-tight text-white font-mono">
-                  {city.tempC}°C
-                </span>
-                <span className="text-sm sm:text-base text-slate-400 font-medium">
-                  {isBn ? `অনুভূত ${city.feelsLikeC}°C` : `Feels like ${city.feelsLikeC}°C`}
-                </span>
-              </div>
-
-              <p className="text-lg text-slate-200 font-medium mt-1">
-                {city.condition[language]}
-              </p>
-
-              <div className="flex items-center gap-4 text-xs text-slate-400 mt-3 font-mono">
-                <span>↑ High: {city.highC}°C</span>
-                <span>•</span>
-                <span>↓ Low: {city.lowC}°C</span>
-              </div>
-            </div>
-
-            {/* Humidity & Wind Pills */}
-            <div className="grid grid-cols-2 gap-3 sm:max-w-xs w-full">
-              <div className="bg-slate-900/70 border border-slate-700 rounded-2xl p-3.5 flex items-center gap-3">
-                <Droplets className="w-5 h-5 text-teal-400 shrink-0" />
-                <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">
-                    {isBn ? 'আর্দ্রতা' : 'Humidity'}
-                  </div>
-                  <div className="text-sm font-bold text-white font-mono">{city.humidity}%</div>
-                </div>
-              </div>
-
-              <div className="bg-slate-900/70 border border-slate-700 rounded-2xl p-3.5 flex items-center gap-3">
-                <Wind className="w-5 h-5 text-teal-400 shrink-0" />
-                <div>
-                  <div className="text-[10px] text-slate-400 uppercase font-semibold">
-                    {isBn ? 'বাতাসের গতি' : 'Wind Speed'}
-                  </div>
-                  <div className="text-sm font-bold text-white font-mono">{city.windSpeedKmh} km/h</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* AQI (Air Quality Index) Section with Unhealthy Alert (Mansurun's requirement) */}
-        <div
-          className={`rounded-2xl p-5 border shadow-xs transition ${
-            city.aqiLevel === 'unhealthy'
-              ? 'bg-amber-950/30 border-amber-600/50 text-amber-200'
-              : 'bg-slate-800/60 border-slate-700 text-slate-200'
-          }`}
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-2">
-              <span
-                className={`text-xs font-extrabold uppercase px-2.5 py-1 rounded-md ${
-                  city.aqiLevel === 'unhealthy'
-                    ? 'bg-amber-500 text-slate-950'
-                    : 'bg-teal-500 text-slate-950'
-                }`}
-              >
-                {city.aqiStatus[language]}
-              </span>
-              <span className="text-xs text-slate-400">
-                {isBn ? 'সার্বক্ষণিক বায়ুমান সূচক' : 'Real-time Air Quality'}
-              </span>
-            </div>
-
-            <div className="text-xs font-mono text-slate-400">
-              PM2.5: 88.4 µg/m³ • PM10: 142.1 µg/m³
-            </div>
-          </div>
-
-          {/* Unhealthy Warning Alert Banner */}
-          {city.aqiLevel === 'unhealthy' && (
-            <div className="bg-amber-900/40 border border-amber-500/40 rounded-xl p-3 text-xs text-amber-100 flex items-start gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+        <div className="grid gap-5 md:grid-cols-[1.3fr_1fr]">
+          <section className="rounded-3xl bg-gradient-to-br from-blue-950 to-sky-800 p-6 text-white sm:p-8">
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <strong className="block mb-0.5">
-                  {isBn ? 'সতর্কতা: অস্বাস্থ্যকর বাতাস!' : 'Air Quality Advisory: Unhealthy Air!'}
-                </strong>
-                <span>
-                  {isBn
-                    ? 'ধুলোবালি ও ধোঁয়াশার মাত্রা বেশি। শিশু, বয়োবৃদ্ধ ও শ্বাসকষ্টের রোগীরা বাইরে বের হলে মাস্ক পরিধান করুন এবং ভারী ব্যায়াম পরিহার করুন।'
-                    : 'Particulate pollution levels exceed safe thresholds. Sensitive individuals should wear an N95 mask outdoors and minimize prolonged exertion.'}
-                </span>
+                <h1 className="text-xl font-semibold">{city.name}, Bangladesh</h1>
+                <p className="mt-3 text-6xl font-bold tracking-tight tabular-nums">{city.temp}°C</p>
+                <p className="mt-2 text-sky-100">{city.condition} · Feels like {city.feels}°C</p>
+                <p className="mt-2 text-sm text-sky-100">High {city.high}°C · Low {city.low}°C</p>
               </div>
+              <CloudSun aria-hidden="true" className="h-12 w-12 shrink-0 text-sky-200 sm:h-16 sm:w-16" strokeWidth={1.5} />
             </div>
-          )}
+            <div className="mt-6 flex flex-wrap gap-4 border-t border-white/25 pt-4 text-sm">
+              <span className="inline-flex items-center gap-2"><Droplets aria-hidden="true" className="h-4 w-4" /> Humidity {city.humidity}%</span>
+              <span className="inline-flex items-center gap-2"><Wind aria-hidden="true" className="h-4 w-4" /> Wind {city.wind} km/h</span>
+            </div>
+          </section>
+
+          <section aria-live="polite" className="rounded-3xl border border-sky-100 bg-white p-6 sm:p-8">
+            <h2 className="text-lg font-bold">Air quality</h2>
+            <p className="my-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-4xl font-bold tabular-nums">{city.aqi}</span>
+              <span className="text-sm text-slate-600">U.S. AQI</span>
+            </p>
+            <div className={`rounded-xl p-3 text-sm ${band.color}`}>
+              <div className="flex items-center gap-2 font-semibold">
+                {band.advisory && <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0" />}
+                {band.label}
+              </div>
+              {band.advisory && <p className="mt-1">{band.advisory}</p>}
+            </div>
+          </section>
         </div>
 
-        {/* Allergies & Daily Health Suggestions (Lusaka's requirement) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Allergies Card */}
-          <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-5 shadow-xs space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-white">
-              <HeartPulse className="w-4 h-4 text-rose-400" />
-              <span>{isBn ? 'অ্যালার্জি ও সংবেদনশীলতা পর্যবেক্ষণ' : 'Allergies & Respiratory Tracker'}</span>
-            </div>
+        <section className="rounded-3xl border border-sky-100 bg-white p-6 sm:p-8">
+          <h2 className="flex items-center gap-2 text-lg font-bold">
+            <Leaf aria-hidden="true" className="h-5 w-5 text-emerald-700" /> Allergy outlook
+          </h2>
+          <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+            <div className="rounded-xl bg-sky-50 p-3"><dt>Dust</dt><dd className="mt-1 font-semibold">{city.dust}</dd></div>
+            <div className="rounded-xl bg-sky-50 p-3"><dt>Pollen</dt><dd className="mt-1 font-semibold">{city.pollen}</dd></div>
+          </dl>
+          <p className="mt-4 text-sm text-slate-600">If dust or pollen triggers symptoms for you, check current local conditions before planning outdoor activities.</p>
+        </section>
 
-            <div className="space-y-2.5 text-xs">
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 rounded-xl border border-slate-750">
-                <span className="text-slate-300">{isBn ? 'ধুলোবালি অ্যালার্জি সূচক:' : 'Dust Allergy Level:'}</span>
-                <span className="font-bold text-amber-400">{city.dustAllergy[language]}</span>
-              </div>
-
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 rounded-xl border border-slate-750">
-                <span className="text-slate-300">{isBn ? 'পোলেন / পরাগরেণু:' : 'Pollen Count:'}</span>
-                <span className="font-semibold text-teal-300">{city.pollenLevel[language]}</span>
-              </div>
-
-              <div className="flex items-center justify-between p-2.5 bg-slate-900/60 rounded-xl border border-slate-750">
-                <span className="text-slate-300">{isBn ? 'ইউভি (UV) রশ্মি সূচক:' : 'UV Index:'}</span>
-                <span className="font-semibold text-slate-200">5.4 (Moderate)</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Daily Suggestions Card */}
-          <div className="bg-slate-800/60 border border-slate-700 rounded-2xl p-5 shadow-xs space-y-3">
-            <div className="flex items-center gap-2 text-sm font-bold text-white">
-              <Sparkles className="w-4 h-4 text-teal-400" />
-              <span>{isBn ? 'দৈনন্দিন স্বাস্থ্য ও সুরক্ষা পরামর্শ' : 'Daily Environmental Suggestions'}</span>
-            </div>
-
-            <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
-              <li className="flex items-start gap-2">
-                <span className="text-teal-400 font-bold">•</span>
-                <span>
-                  {isBn
-                    ? 'দিনের বেলায় কমপক্ষে ২.৫ থেকে ৩ লিটার পরিষ্কার পানি পান করে আর্দ্র থাকুন।'
-                    : 'Drink at least 2.5–3 liters of water throughout the day to stay hydrated.'}
-                </span>
+        <section className="rounded-3xl border border-sky-100 bg-white p-6 sm:p-8">
+          <h2 className="text-lg font-bold">Sample five-day outlook</h2>
+          <ol className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {[[city.high, city.low], ...sampleForecasts[city.name]].map(([high, low], day) => (
+              <li key={day} className="rounded-xl bg-sky-50 p-3 text-sm">
+                <p className="font-semibold">Day {day + 1}</p>
+                <p className="mt-1 text-slate-600">High {high}°C</p>
+                <p className="text-slate-600">Low {low}°C</p>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-teal-400 font-bold">•</span>
-                <span>
-                  {isBn
-                    ? 'বিকেলের ব্যস্ত ট্রাফিকের সময়ে ঘরের জানালা বন্ধ রাখুন যাতে ধুলোবালি না ঢোকে।'
-                    : 'Keep room windows closed during evening rush hours to limit outdoor dust entry.'}
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-teal-400 font-bold">•</span>
-                <span>
-                  {isBn
-                    ? 'বাইরে বের হলে অ্যান্টি-ডাস্ট মাস্ক সঙ্গে রাখুন।'
-                    : 'Carry a protective anti-dust mask when commuting through busy roads.'}
-                </span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* 5-Day Extended Weather Forecast */}
-        <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-5 shadow-xs">
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-            <Calendar className="w-3.5 h-3.5 text-teal-400" />
-            <span>{isBn ? 'আগামী ৫ দিনের পূর্বাভাস' : '5-Day Weather Forecast'}</span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs text-center">
-            {[
-              { day: isBn ? 'আজ' : 'Today', temp: '27°C', min: '21°C', icon: CloudSun },
-              { day: isBn ? 'আগামীকাল' : 'Tomorrow', temp: '28°C', min: '20°C', icon: Sun },
-              { day: isBn ? 'বুধ' : 'Wed', temp: '26°C', min: '19°C', icon: CloudSun },
-              { day: isBn ? 'বৃহস্পতি' : 'Thu', temp: '27°C', min: '20°C', icon: CloudRain },
-              { day: isBn ? 'শুক্র' : 'Fri', temp: '29°C', min: '21°C', icon: Sun },
-            ].map((f, i) => {
-              const Icon = f.icon;
-              return (
-                <div key={i} className="bg-slate-900/60 p-3 rounded-xl border border-slate-750">
-                  <div className="font-semibold text-slate-300 mb-1">{f.day}</div>
-                  <Icon className="w-5 h-5 mx-auto text-teal-400 my-1.5" />
-                  <div className="font-mono font-bold text-white">{f.temp}</div>
-                  <div className="font-mono text-[10px] text-slate-500">{f.min}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Discreet Footer link back to Protirodh 360 */}
-        <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <div>
-            <span>© 2026 Bangladesh Weather & Environmental Portal</span>
-          </div>
-
-          {/* Discreet unlock button */}
-          <button
-            onClick={toggleCamouflageMode}
-            className="text-slate-400 hover:text-teal-400 transition flex items-center gap-1.5 text-[11px] underline"
-          >
-            <Shield className="w-3.5 h-3.5 text-teal-500/70" />
-            <span>{isBn ? 'প্রতিরোধ ৩৬০ প্ল্যাটফর্মে প্রবেশ করুন' : 'Unlock Protirodh 360 Platform'}</span>
-          </button>
-        </div>
+            ))}
+          </ol>
+        </section>
       </main>
     </div>
   );
-};
+}

@@ -319,7 +319,7 @@ export const Detect: React.FC = () => {
                   {isBn ? 'বার্তা দিলে এখানে ফলাফল দেখাবে' : 'Your results will appear here.'}
                 </p>
                 <p className="text-xs mt-1">
-                  {isBn ? 'ইঞ্জিন স্বয়ংক্রিয়ভাবে প্রমাণ স্প্যান শনাক্ত করবে।' : 'The SSDE will highlight evidence spans locally.'}
+                  {isBn ? 'ইঞ্জিন স্বয়ংক্রিয়ভাবে প্রমাণ স্প্যান শনাক্ত করবে।' : 'Relevant phrases are highlighted in your browser.'}
                 </p>
               </div>
             ) : !hasFindings ? (

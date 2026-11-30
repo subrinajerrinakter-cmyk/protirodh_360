@@ -35,7 +35,7 @@ export const Privacy: React.FC = () => {
       risk: isBn ? 'সার্ভার ও হোস্টিং লগ' : 'Network & Hosting Logs',
       mitigation: isBn
         ? 'কোনো কুয়েরি স্ট্রিং বা ফর্ম সাবমিশন সার্ভারে পাঠানো হয় না। ক্লাউড এআই বা রিমোট ইনফারেন্স নেই।'
-        : 'Zero sensitive query strings, form submissions, remote inference, or cloud AI calls.',
+        : 'Zero sensitive query strings, form submissions, or remote message analysis.',
     },
     {
       risk: isBn ? 'ব্রাউজার পারসিস্টেন্স' : 'Browser Persistence',
@@ -56,7 +56,7 @@ export const Privacy: React.FC = () => {
         : 'No autosave, no auto-send, manual redacted export preview, clear session always accessible.',
     },
     {
-      risk: isBn ? 'ভুল এআই সিদ্ধান্ত' : 'Incorrect AI Output',
+      risk: isBn ? 'ভুল এআই সিদ্ধান্ত' : 'Incorrect findings',
       mitigation: isBn
         ? 'অডিটযোগ্য রুল-বেসড পাইপলাইন। অনিশ্চয়তা স্বীকার করে এবং কাউকে অপবাদ দেয় না।'
         : 'Evidence-linked rules, explicit uncertainty, no definitive accusations, vetted actions.',

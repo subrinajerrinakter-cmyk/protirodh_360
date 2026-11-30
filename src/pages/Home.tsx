@@ -11,7 +11,7 @@ import {
   Sparkles,
   Shield,
   EyeOff,
-  Cpu,
+  LockKeyhole,
   CloudSun,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -45,25 +45,25 @@ export function Home() {
       to: '/bystander',
       icon: Users,
       title: bn ? 'বন্ধু ও সহমর্মী গাইড' : 'Bystander toolkit',
-      description: bn ? 'কোনো বন্ধু কষ্টে থাকলে কীভাবে নিরাপদ পাশে দাঁড়াবেন।' : 'Support a friend without vigilante escalation.',
+      description: bn ? 'কোনো বন্ধু কষ্টে থাকলে কীভাবে নিরাপদ পাশে দাঁড়াবেন।' : 'Find practical ways to support a friend.',
     },
     {
       to: '/report',
       icon: FileText,
       title: bn ? 'প্রতিবেদন খসড়া তৈরি' : 'Incident report builder',
-      description: bn ? 'আনুষ্ঠানিক সহায়তার জন্য প্রমাণ ও বিবরণ সাজান।' : 'Format direct quotes and impact for redress.',
+      description: bn ? 'আনুষ্ঠানিক সহায়তার জন্য প্রমাণ ও বিবরণ সাজান।' : 'Organize quotes and describe what happened.',
     },
     {
       to: '/vault',
       icon: KeyRound,
-      title: bn ? 'এনক্রিপ্টেড ভল্ট ডেমো' : 'Encrypted vault sandbox',
-      description: bn ? 'ব্রাউজারেই AES-GCM ক্রিপ্টোগ্রাফি দিয়ে লক/আনলক পরীক্ষা।' : 'Zero-server client-side encryption prototype.',
+      title: bn ? 'এনক্রিপ্টেড ভল্ট ডেমো' : 'Encrypted vault demo',
+      description: bn ? 'ব্রাউজারেই AES-GCM ক্রিপ্টোগ্রাফি দিয়ে লক/আনলক পরীক্ষা।' : 'Try locking and unlocking notes in your browser.',
     },
     {
       to: '/weather',
       icon: CloudSun,
-      title: bn ? 'আবহাওয়া ছদ্মবেশ (Decoy)' : 'Weather Camouflage Decoy',
-      description: bn ? 'মনিটরিং এড়াতে স্ক্রিন গোপন রাখার আবহাওয়া কভার (Celsius ও AQI সহ)।' : 'Disguise screen with Celsius forecast & AQI alerts.',
+      title: bn ? 'আবহাওয়া ছদ্মবেশ (Decoy)' : 'Weather view',
+      description: bn ? 'মনিটরিং এড়াতে স্ক্রিন গোপন রাখার আবহাওয়া কভার (Celsius ও AQI সহ)।' : 'Switch to weather, air quality, and allergy outlook.',
     },
   ];
 
@@ -117,11 +117,11 @@ export function Home() {
         <div className="mt-6 flex flex-wrap items-center gap-4 text-xs text-teal-100">
           <span className="flex items-center gap-1.5">
             <EyeOff className="w-3.5 h-3.5 text-emerald-300" />
-            {bn ? 'শূন্য ক্লাউড লগ' : 'Zero server data'}
+            {bn ? 'শূন্য ক্লাউড লগ' : 'No message uploads'}
           </span>
           <span className="flex items-center gap-1.5">
-            <Cpu className="w-3.5 h-3.5 text-emerald-300" />
-            {bn ? '১০০% ব্রাউজার প্রসেসিং' : '100% in-browser CPU'}
+            <LockKeyhole className="w-3.5 h-3.5 text-emerald-300" />
+            {bn ? '১০০% ব্রাউজার প্রসেসিং' : 'Messages stay in your browser'}
           </span>
           <Link to="/privacy" className="underline underline-offset-4 hover:text-white">
             {bn ? 'গোপনীয়তার নিশ্চয়তা জানুন' : 'Privacy guarantees'}
@@ -135,17 +135,17 @@ export function Home() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-teal bg-brand-tint px-2.5 py-1 rounded border border-teal-200">
               <Sparkles className="w-3.5 h-3.5" />
-              {bn ? 'প্রধান উদ্ভাবন: কনটেক্সট কন্ট্রাস্ট' : 'Core Innovation: Context Contrast'}
+              {bn ? 'প্রধান উদ্ভাবন: কনটেক্সট কন্ট্রাস্ট' : 'Interactive example'}
             </span>
             <h2 className="text-lg sm:text-xl font-bold text-brand-slate mt-2">
               {bn
                 ? 'একই বার্তা, কিন্তু ভিন্ন পরিস্থিতি: ফলাফল কীভাবে বদলায়?'
-                : 'Same Message, Different Context: How Findings Evolve'}
+                : 'When does a location request become pressure?'}
             </h2>
             <p className="text-xs sm:text-sm text-brand-muted mt-2 leading-relaxed">
               {bn
                 ? 'উদাহরণস্বরূপ: "লোকেশন পাঠাও"। সম্মতির ক্ষেত্রে এটি নিরাপদ হলেও অসম্মতি জানানোর পর বারবার চাপ দেওয়া জবরদস্তিমূলক নজরদারি। আমাদের ইঞ্জিন শব্দ না বদলে পরিস্থিতি বুঝে সিদ্ধান্ত দেয়।'
-                : 'For example: "Share your location". When consensual, it is completely benign. When refusal is disrespected repeatedly, it escalates to coercive surveillance—with zero changes to the underlying text.'}
+                : 'See how the same request can mean something different when someone keeps asking after you’ve said no.'}
             </p>
           </div>
 
@@ -153,7 +153,7 @@ export function Home() {
             onClick={handleRunFlagshipDemo}
             className="bg-brand-deep hover:bg-slate-800 text-white font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shrink-0 shadow-xs"
           >
-            <span>{bn ? 'ডেমো পরীক্ষা করুন (Journey C)' : 'Try Context Contrast Demo'}</span>
+            <span>{bn ? 'ডেমো পরীক্ষা করুন (Journey C)' : 'Try the example'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -162,7 +162,7 @@ export function Home() {
       {/* All Tools Grid */}
       <section aria-labelledby="other-tools" className="mt-9">
         <h2 id="other-tools" className="mb-4 text-xl font-semibold text-brand-deep">
-          {bn ? 'সকল স্বরক্ষা ও সচেতনতা টুল' : 'Self-Defence & Awareness Modules'}
+          {bn ? 'সকল স্বরক্ষা ও সচেতনতা টুল' : 'Explore safety tools'}
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map(({ to, icon: Icon, title, description }) => (
@@ -176,7 +176,7 @@ export function Home() {
               </span>
               <div className="flex-1 min-w-0">
                 <h3 className="font-semibold text-brand-deep text-sm">{title}</h3>
-                <p className="mt-0.5 text-xs text-brand-muted truncate">{description}</p>
+                <p className="mt-0.5 text-xs text-brand-muted leading-relaxed">{description}</p>
               </div>
               <ArrowRight
                 aria-hidden="true"
