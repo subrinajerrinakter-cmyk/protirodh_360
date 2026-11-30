@@ -3,7 +3,7 @@ import { LogOut, ExternalLink, Settings, X } from 'lucide-react';
 import { useSession } from '../state/session';
 
 export function SafeExitBanner() {
-  const { language, triggerQuickExit, quickExitUrl, setQuickExitUrl } = useSession();
+  const { language, triggerQuickExit, quickExitUrl, setQuickExitUrl, toggleCamouflageMode } = useSession();
   const [showConfig, setShowConfig] = useState(false);
   const isBn = language === 'bn';
 
@@ -69,6 +69,18 @@ export function SafeExitBanner() {
             className="w-full text-xs p-1.5 rounded border border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-teal"
             placeholder="https://weather.com"
           />
+          <div className="pt-1.5 border-t border-slate-100 flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => {
+                setShowConfig(false);
+                toggleCamouflageMode();
+              }}
+              className="text-[11px] text-teal-800 hover:text-teal-950 font-bold underline flex items-center gap-1"
+            >
+              <span>{isBn ? 'আবহাওয়া ছদ্মবেশ দেখান (Decoy)' : 'Switch to Weather Decoy'}</span>
+            </button>
+          </div>
           <p className="text-[10px] text-slate-500 leading-tight">
             {isBn
               ? 'বাটনে চাপ দিলে এই লিংকে রিডাইরেক্ট হবে। মনিটরিং এড়াতে ম্যানুয়ালি হিস্ট্রি ক্লিয়ার করুন।'

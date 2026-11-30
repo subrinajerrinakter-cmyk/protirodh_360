@@ -113,11 +113,10 @@ export const Support: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setFilterType(tab.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                filterType === tab.id
-                  ? 'bg-brand-teal text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${filterType === tab.id
+                ? 'bg-brand-teal text-white shadow-xs'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
             >
               {tab.label}
             </button>

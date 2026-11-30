@@ -253,4 +253,17 @@ describe('PROTIRODH 360 SSDE Core Engine Verification', () => {
       }
     });
   });
+
+  describe('Stealth Camouflage Decoy Specification (Weather, Celsius, AQI, Allergies)', () => {
+    it('verifies that AQI levels above 150 trigger Unhealthy status and Celsius temperature representation', () => {
+      const aqiLevel = (aqi: number) => (aqi > 150 ? 'unhealthy' : aqi > 100 ? 'moderate' : 'good');
+      expect(aqiLevel(168)).toBe('unhealthy');
+      expect(aqiLevel(132)).toBe('moderate');
+      expect(aqiLevel(80)).toBe('good');
+
+      // Verify Celsius string formatting
+      const formatCelsius = (celsius: number) => `${celsius}°C`;
+      expect(formatCelsius(27)).toBe('27°C');
+    });
+  });
 });

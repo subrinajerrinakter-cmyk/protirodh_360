@@ -12,6 +12,7 @@ import {
   Shield,
   EyeOff,
   Cpu,
+  CloudSun,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSession } from '../state/session';
@@ -57,6 +58,12 @@ export function Home() {
       icon: KeyRound,
       title: bn ? 'এনক্রিপ্টেড ভল্ট ডেমো' : 'Encrypted vault sandbox',
       description: bn ? 'ব্রাউজারেই AES-GCM ক্রিপ্টোগ্রাফি দিয়ে লক/আনলক পরীক্ষা।' : 'Zero-server client-side encryption prototype.',
+    },
+    {
+      to: '/weather',
+      icon: CloudSun,
+      title: bn ? 'আবহাওয়া ছদ্মবেশ (Decoy)' : 'Weather Camouflage Decoy',
+      description: bn ? 'মনিটরিং এড়াতে স্ক্রিন গোপন রাখার আবহাওয়া কভার (Celsius ও AQI সহ)।' : 'Disguise screen with Celsius forecast & AQI alerts.',
     },
   ];
 

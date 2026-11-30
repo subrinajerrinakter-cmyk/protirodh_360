@@ -51,6 +51,10 @@ interface SessionState {
 
   activeJourney: FictionalJourney | null;
   setActiveJourney: (j: FictionalJourney | null) => void;
+
+  isCamouflageMode: boolean;
+  setIsCamouflageMode: (val: boolean) => void;
+  toggleCamouflageMode: () => void;
 }
 
 const SessionContext = createContext<SessionState | undefined>(undefined);
@@ -64,6 +68,11 @@ export const SessionProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [planNotes, setPlanNotes] = useState<string>('');
   const [quickExitUrl, setQuickExitUrl] = useState<string>('https://weather.com');
   const [activeJourney, setActiveJourney] = useState<FictionalJourney | null>(null);
+  const [isCamouflageMode, setIsCamouflageMode] = useState<boolean>(false);
+
+  const toggleCamouflageMode = useCallback(() => {
+    setIsCamouflageMode((prev) => !prev);
+  }, []);
 
   // Set field on UserContext
   const setContextField = useCallback((field: keyof UserContext, value: any) => {
@@ -206,6 +215,9 @@ export const SessionProvider: React.FC<{ children: React.ReactNode }> = ({ child
     loadJourney,
     activeJourney,
     setActiveJourney,
+    isCamouflageMode,
+    setIsCamouflageMode,
+    toggleCamouflageMode,
   };
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

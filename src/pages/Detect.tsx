@@ -111,11 +111,10 @@ export const Detect: React.FC = () => {
                   key={j.id}
                   onClick={() => loadJourney(j.id)}
                   aria-pressed={activeJourney?.id === j.id}
-                  className={`min-h-10 px-3 text-xs sm:text-sm rounded-lg transition border flex items-center gap-1.5 ${
-                    activeJourney?.id === j.id
-                      ? 'bg-brand-teal text-white border-brand-teal font-medium shadow-xs'
-                      : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200'
-                  }`}
+                  className={`min-h-10 px-3 text-xs sm:text-sm rounded-lg transition border flex items-center gap-1.5 ${activeJourney?.id === j.id
+                    ? 'bg-brand-teal text-white border-brand-teal font-medium shadow-xs'
+                    : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200'
+                    }`}
                 >
                   <span>{j.title[language]}</span>
                 </button>
@@ -140,11 +139,10 @@ export const Detect: React.FC = () => {
                     setContextField('refusalRespected', 'yes');
                     setContextField('repeated', 'no');
                   }}
-                  className={`p-2.5 rounded text-xs text-left border transition ${
-                    context.consent === 'yes' && context.refusalRespected === 'yes'
-                      ? 'bg-emerald-700 text-white border-emerald-800 font-semibold shadow-xs'
-                      : 'bg-white text-emerald-950 border-emerald-200 hover:bg-emerald-100/50'
-                  }`}
+                  className={`p-2.5 rounded text-xs text-left border transition ${context.consent === 'yes' && context.refusalRespected === 'yes'
+                    ? 'bg-emerald-700 text-white border-emerald-800 font-semibold shadow-xs'
+                    : 'bg-white text-emerald-950 border-emerald-200 hover:bg-emerald-100/50'
+                    }`}
                 >
                   <div className="font-semibold">
                     {activeJourney.contrastPair.labelA[language]}
@@ -160,11 +158,10 @@ export const Detect: React.FC = () => {
                     setContextField('refusalRespected', 'no');
                     setContextField('repeated', 'yes');
                   }}
-                  className={`p-2.5 rounded text-xs text-left border transition ${
-                    context.refusalRespected === 'no'
-                      ? 'bg-red-700 text-white border-red-800 font-semibold shadow-xs'
-                      : 'bg-white text-slate-800 border-red-200 hover:bg-red-50'
-                  }`}
+                  className={`p-2.5 rounded text-xs text-left border transition ${context.refusalRespected === 'no'
+                    ? 'bg-red-700 text-white border-red-800 font-semibold shadow-xs'
+                    : 'bg-white text-slate-800 border-red-200 hover:bg-red-50'
+                    }`}
                 >
                   <div className="font-semibold">
                     {activeJourney.contrastPair.labelB[language]}
@@ -208,13 +205,12 @@ export const Detect: React.FC = () => {
                         key={val}
                         onClick={() => setContextField('refusalRespected', val)}
                         aria-pressed={context.refusalRespected === val}
-                        className={`px-3 py-1 rounded text-xs capitalize transition ${
-                          context.refusalRespected === val
-                            ? val === 'no'
-                              ? 'bg-red-600 text-white font-semibold'
-                              : 'bg-brand-teal text-white font-semibold'
-                            : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
-                        }`}
+                        className={`px-3 py-1 rounded text-xs capitalize transition ${context.refusalRespected === val
+                          ? val === 'no'
+                            ? 'bg-red-600 text-white font-semibold'
+                            : 'bg-brand-teal text-white font-semibold'
+                          : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                          }`}
                       >
                         {val === 'yes' ? (isBn ? 'হ্যাঁ, মেনেছে' : 'Yes') : val === 'no' ? (isBn ? 'না, চাপ দিয়েছে' : 'No') : isBn ? 'অজানা/প্রযোজ্য নয়' : 'Unsure'}
                       </button>
@@ -235,13 +231,12 @@ export const Detect: React.FC = () => {
                         key={val}
                         onClick={() => setContextField('repeated', val)}
                         aria-pressed={context.repeated === val}
-                        className={`px-3 py-1 rounded text-xs capitalize transition ${
-                          context.repeated === val
-                            ? val === 'yes'
-                              ? 'bg-brand-deep text-white font-semibold'
-                              : 'bg-brand-teal text-white font-semibold'
-                            : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
-                        }`}
+                        className={`px-3 py-1 rounded text-xs capitalize transition ${context.repeated === val
+                          ? val === 'yes'
+                            ? 'bg-brand-deep text-white font-semibold'
+                            : 'bg-brand-teal text-white font-semibold'
+                          : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                          }`}
                       >
                         {val === 'yes' ? (isBn ? 'হ্যাঁ, বারবার' : 'Yes, repeated') : val === 'no' ? (isBn ? 'একবারই ঘটেছে' : 'Single time') : isBn ? 'অনিশ্চিত' : 'Unsure'}
                       </button>
@@ -262,13 +257,12 @@ export const Detect: React.FC = () => {
                         key={val}
                         onClick={() => setContextField('deviceAccess', val)}
                         aria-pressed={context.deviceAccess === val}
-                        className={`px-3 py-1 rounded text-xs capitalize transition ${
-                          context.deviceAccess === val
-                            ? val === 'yes'
-                              ? 'bg-amber-600 text-white font-semibold'
-                              : 'bg-brand-teal text-white font-semibold'
-                            : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
-                        }`}
+                        className={`px-3 py-1 rounded text-xs capitalize transition ${context.deviceAccess === val
+                          ? val === 'yes'
+                            ? 'bg-amber-600 text-white font-semibold'
+                            : 'bg-brand-teal text-white font-semibold'
+                          : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                          }`}
                       >
                         {val === 'yes' ? (isBn ? 'হ্যাঁ, শেয়ার্ড ডিভাইস' : 'Yes, shared') : val === 'no' ? (isBn ? 'না, কেবল আমার' : 'No, private') : isBn ? 'অনিশ্চিত' : 'Unsure'}
                       </button>
@@ -289,13 +283,12 @@ export const Detect: React.FC = () => {
                         key={val}
                         onClick={() => setContextField('immediateConcern', val)}
                         aria-pressed={context.immediateConcern === val}
-                        className={`px-3 py-1 rounded text-xs capitalize transition ${
-                          context.immediateConcern === val
-                            ? val === 'yes'
-                              ? 'bg-red-600 text-white font-semibold'
-                              : 'bg-brand-teal text-white font-semibold'
-                            : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
-                        }`}
+                        className={`px-3 py-1 rounded text-xs capitalize transition ${context.immediateConcern === val
+                          ? val === 'yes'
+                            ? 'bg-red-600 text-white font-semibold'
+                            : 'bg-brand-teal text-white font-semibold'
+                          : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                          }`}
                       >
                         {val === 'yes' ? (isBn ? 'হ্যাঁ, জরুরি বিপদ' : 'Yes, immediate') : val === 'no' ? (isBn ? 'না, তাৎক্ষণিক নয়' : 'No') : isBn ? 'অনিশ্চিত' : 'Unsure'}
                       </button>
@@ -354,30 +347,28 @@ export const Detect: React.FC = () => {
                   return (
                     <div
                       key={f.id}
-                      className={`rounded-lg p-4 border transition ${
-                        isBenign
-                          ? 'bg-emerald-50/50 border-emerald-300'
-                          : f.severityNotice === 'urgent'
+                      className={`rounded-lg p-4 border transition ${isBenign
+                        ? 'bg-emerald-50/50 border-emerald-300'
+                        : f.severityNotice === 'urgent'
                           ? 'bg-red-50/50 border-red-300'
                           : 'bg-amber-50/50 border-amber-300'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <div className="flex items-center gap-2">
                           <span
-                            className={`text-xs font-bold px-2 py-0.5 rounded ${
-                              isBenign
-                                ? 'bg-emerald-700 text-white'
-                                : f.severityNotice === 'urgent'
+                            className={`text-xs font-bold px-2 py-0.5 rounded ${isBenign
+                              ? 'bg-emerald-700 text-white'
+                              : f.severityNotice === 'urgent'
                                 ? 'bg-red-700 text-white'
                                 : 'bg-amber-600 text-white'
-                            }`}
+                              }`}
                           >
                             {isBenign
                               ? isBn ? 'পারস্পরিক সম্মতিযুক্ত' : 'Consensual / Boundary Kept'
                               : f.status === 'explicit_indicator'
-                              ? isBn ? 'স্পষ্ট ঝুঁকি ইন্ডিকেটর' : 'Explicit Coercion'
-                              : isBn ? 'সম্ভাব্য প্যাটার্ন' : 'Possible Pattern'}
+                                ? isBn ? 'স্পষ্ট ঝুঁকি ইন্ডিকেটর' : 'Explicit Coercion'
+                                : isBn ? 'সম্ভাব্য প্যাটার্ন' : 'Possible Pattern'}
                           </span>
                         </div>
                       </div>
@@ -408,13 +399,12 @@ export const Detect: React.FC = () => {
                           {expl.contextInfluences.map((inf, i) => (
                             <div key={i} className="flex items-start gap-1.5 text-[11px] text-slate-700">
                               <span
-                                className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${
-                                  inf.effect === 'aggravating'
-                                    ? 'bg-red-500'
-                                    : inf.effect === 'mitigating'
+                                className={`w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 ${inf.effect === 'aggravating'
+                                  ? 'bg-red-500'
+                                  : inf.effect === 'mitigating'
                                     ? 'bg-emerald-500'
                                     : 'bg-slate-400'
-                                }`}
+                                  }`}
                               />
                               <span>{inf.description[language]}</span>
                             </div>
