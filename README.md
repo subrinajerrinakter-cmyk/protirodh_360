@@ -42,7 +42,10 @@ Consider the exact same phrase:
 | **Safety Plan** | `/plan` | **P0** | Editable custom action plan, phone/name redaction preview, safe `.txt` export & print styling. |
 | **Safety Checkup** | `/shield` | **P1** | 6-part device & account audit (logged-in sessions, shared PINs, location tracking, 2FA). |
 | **Defence Academy** | `/academy` | **P1** | 6 branching fictional scenarios with trade-off explanations and non-blaming takeaways. |
-| **Support Directory** | `/support` | **P1** | Verified hotlines (Police Cyber Support for Women: `01320000888`, `999`, ASK, BLAST, Kaan Pete Roi). |
+| **Bystander Toolkit** | `/bystander` | **P1** | Safe support practice for friends/peers across 3 disclosure and group leak scenarios. |
+| **Support Directory** | `/support` | **P1** | Verified hotlines (Police Cyber Support for Women: `01320000888`, `999`, ASK, BLAST, StopNCII) with district filters. |
+| **Incident Report Builder** | `/report` | **P1** | Structured draft summary separating direct quotes, user impact, and automated findings with redactions. |
+| **Evidence Vault Sandbox** | `/vault` | **P2** | Client-side authenticated encryption prototype (AES-GCM via Web Crypto) with passphrase lock. |
 | **Rights Navigator** | `/rights` | **P1** | Educational cards on Cyber Security Act, Penal Code 509, evidence preservation standards. |
 | **Privacy Centre** | `/privacy` | **P0** | Full threat model matrix, instant memory cache purge, browser history guide. |
 | **Methodology** | `/about` | **P0** | 120-scenario synthetic benchmark results, SSDE architecture, team capacity. |

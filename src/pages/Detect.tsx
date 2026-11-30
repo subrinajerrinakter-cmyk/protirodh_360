@@ -100,23 +100,24 @@ export const Detect: React.FC = () => {
             </div>
           </div>
 
-          <details className="rounded-xl border border-slate-200 bg-white px-5">
-            <summary className="min-h-11 cursor-pointer py-3 font-semibold text-brand-deep">
-              {isBn ? 'একটি উদাহরণ দিয়ে দেখুন' : 'Try an example'}
+          <details open className="rounded-xl border border-slate-200 bg-white px-5 shadow-xs">
+            <summary className="min-h-11 cursor-pointer py-3 font-semibold text-brand-deep flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-brand-teal" />
+              <span>{isBn ? 'কাল্পনিক উদাহরণ দিয়ে দেখুন (ক্লিক করুন):' : 'Try realistic fictional examples:'}</span>
             </summary>
-            <div className="flex flex-wrap gap-2 pb-4">
+            <div className="flex flex-wrap gap-2 pb-4 pt-1">
               {FICTIONAL_JOURNEYS.map((j) => (
                 <button
                   key={j.id}
                   onClick={() => loadJourney(j.id)}
                   aria-pressed={activeJourney?.id === j.id}
-                  className={`min-h-10 px-3 text-sm rounded-lg transition border ${
+                  className={`min-h-10 px-3 text-xs sm:text-sm rounded-lg transition border flex items-center gap-1.5 ${
                     activeJourney?.id === j.id
-                      ? 'bg-brand-teal text-white border-brand-teal font-medium'
+                      ? 'bg-brand-teal text-white border-brand-teal font-medium shadow-xs'
                       : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border-slate-200'
                   }`}
                 >
-                  {j.title[language]}
+                  <span>{j.title[language]}</span>
                 </button>
               ))}
             </div>

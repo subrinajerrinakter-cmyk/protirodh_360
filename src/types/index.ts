@@ -173,3 +173,65 @@ export interface SafetyPlan {
   supportItems: SafetyPlanItem[];
   userNotes: string;
 }
+
+// --- BYSTANDER TOOLKIT TYPES (Module 06) ---
+export interface BystanderOption {
+  text: { en: string; bn: string };
+  guidance: { en: string; bn: string };
+  isRecommended: boolean;
+  riskNotice?: { en: string; bn: string };
+}
+
+export interface BystanderStep {
+  id: string;
+  question: { en: string; bn: string };
+  contextHint: { en: string; bn: string };
+  options: BystanderOption[];
+}
+
+export interface BystanderFlow {
+  id: string;
+  title: { en: string; bn: string };
+  badge: { en: string; bn: string };
+  situation: { en: string; bn: string };
+  targetGoal: { en: string; bn: string };
+  steps: BystanderStep[];
+  goldenRule: { en: string; bn: string };
+}
+
+// --- INCIDENT REPORT BUILDER TYPES (Module 09) ---
+export interface IncidentReportDraft {
+  id: string;
+  createdAt: string;
+  incidentDate: string;
+  platformOrChannel: string;
+  directQuotes: string[];
+  observedBehaviors: string[];
+  impactInUserWords: string;
+  requestedSupport: string;
+  systemFindingsNotice: string;
+  redacted: boolean;
+}
+
+// --- EVIDENCE WORKSPACE / VAULT TYPES (Module 10) ---
+export interface FictionalVaultRecord {
+  id: string;
+  title: string;
+  category: string;
+  date: string;
+  directText: string;
+  metadata: {
+    platform: string;
+    senderPseudonym: string;
+    hasRedaction: boolean;
+  };
+}
+
+export interface EncryptedVaultPayload {
+  saltHex: string;
+  ivHex: string;
+  ciphertextHex: string;
+  recordsCount: number;
+  encryptedAt: string;
+}
+

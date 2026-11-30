@@ -1,0 +1,16 @@
+{
+  "name": "PROTIRODH 360",
+  "short_name": "Protirodh",
+  "description": "Privacy-first digital self-defence platform for young people in Bangladesh facing TGBV.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F8F5",
+  "theme_color": "#124840",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23124840'><path d='M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5zm0 2.18l7 3.89v5.18c0 4.63-3.14 8.98-7 10.15-3.86-1.17-7-5.52-7-10.15V8.07l7-3.89z'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}

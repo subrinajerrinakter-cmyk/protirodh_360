@@ -12,7 +12,10 @@ import { Respond } from './pages/Respond';
 import { Plan } from './pages/Plan';
 import { Shield } from './pages/Shield';
 import { Academy } from './pages/Academy';
+import { Bystander } from './pages/Bystander';
 import { Support } from './pages/Support';
+import { Report } from './pages/Report';
+import { Vault } from './pages/Vault';
 import { Rights } from './pages/Rights';
 import { Privacy } from './pages/Privacy';
 import { About } from './pages/About';
@@ -35,7 +38,10 @@ export const App: React.FC = () => {
               <Route path="/plan" element={<Plan />} />
               <Route path="/shield" element={<Shield />} />
               <Route path="/academy" element={<Academy />} />
+              <Route path="/bystander" element={<Bystander />} />
               <Route path="/support" element={<Support />} />
+              <Route path="/report" element={<Report />} />
+              <Route path="/vault" element={<Vault />} />
               <Route path="/rights" element={<Rights />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/about" element={<About />} />
